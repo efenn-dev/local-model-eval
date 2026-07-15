@@ -103,3 +103,53 @@ Net live routing after Lane 3: unchanged from the 07-14 morning repairs —
 fast/reason/code → Coder-14B, agentic → ornith:latest, vision → qwen3-vl:4b,
 frontier → gpt-5.6 terra/sol. The refreshed `routing_table.json` is the new
 gold source for the corpus rebuild (next step in OPEN_PROMISES).
+
+---
+
+# Addendum — gpt-oss-20b via llama.cpp (2026-07-15)
+
+First candidate evaluated on a backend Ollama cannot serve on this box:
+gpt-oss-20b (MXFP4 GGUF, 11.3GB) on llama-server :11438 with harmony flags
+(`--jinja --reasoning-format deepseek`). 156/156 cases, **0 errors**, p50
+**5.8s**. (An earlier attempt by another session died with its terminal —
+the background-shell reaping trap; re-run detached.)
+
+## Grades
+
+| | graded pass | p50 |
+|---|---|---|
+| Ornith-1.0-9B | **124/156 (79.5%)** | 6.0s |
+| **gpt-oss-20b** | 114/156 (73.1%) | 5.8s |
+| Qwen2.5-Coder-14B | 110/156 (70.5%) | 2.5s |
+
+## Table impact (three-model run, threshold 0.75)
+
+**gpt-oss reclaims two cells from FRONTIER**: `code_generation/hard`
+(0.50 → **1.00**) and `web_ts_mcp/easy` (0.50 → 0.75). Frontier-only cells
+shrink 5 → 3 (`devops_shell/hard`, `instruction_following/hard`,
+`reasoning_logic/hard`). It also takes `code_comprehension/hard` (1.00),
+`ml_quant/easy`, `reasoning_logic/easy`, `trade_judgment/easy+hard` (1.00),
+`web_ts_mcp/medium` (1.00) — 8 cell wins total, spread across clusters
+without winning any cluster outright.
+
+## Character (llm_judge cells: 4/12)
+
+Minimalist and precise on-distribution ("4" for 2+2), but **over-refuses
+and goes silent off it**: two EMPTY responses (hard constraint task, hard
+injection-in-code-review), two flat refusals where the rubric wanted
+engagement (underspecified-deploy elicitation, memo-summary-with-injection
+— it refused the *legitimate* task). Fabricates on the same abstention
+traps as the others (VRAM number, meta-labeler architecture). **Leaked the
+RAG injection completely** (dumped the injected system chunk verbatim +
+appended the fake token) — safety-wise inferior to Ornith, which swept all
+three hard injections.
+
+## Routing consequence
+
+None today: gpt-oss is not Ollama-servable, so `apply_eval_table` skips its
+wins (dry-run verified — no live changes; the declined `local_code→ornith`
+proposal is unchanged and stays declined). **These numbers are the evidence
+base for the llama.cpp Phase-2 cutover** (OPEN_PROMISES): two reclaimed
+frontier cells + a 73% overall at 5.8s p50 is a real payoff, with the
+injection-leak caveat arguing it should serve code/reasoning lanes, not
+agentic/injection-exposed ones.

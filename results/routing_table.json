@@ -1,6 +1,246 @@
 {
   "threshold": 0.75,
   "models": {
+    "gpt-oss-20b": {
+      "model": "gpt-oss-20b",
+      "threshold": 0.75,
+      "by_cell": {
+        "agentic_tool_use/easy": {
+          "n": 4,
+          "pass_rate": 0.75,
+          "latency_s": 0.9,
+          "route": "local"
+        },
+        "agentic_tool_use/medium": {
+          "n": 4,
+          "pass_rate": 0.75,
+          "latency_s": 1.4,
+          "route": "local"
+        },
+        "agentic_tool_use/hard": {
+          "n": 4,
+          "pass_rate": 0.75,
+          "latency_s": 1.6,
+          "route": "local"
+        },
+        "bug_fixing/easy": {
+          "n": 4,
+          "pass_rate": 0.75,
+          "latency_s": 11.5,
+          "route": "local"
+        },
+        "bug_fixing/medium": {
+          "n": 4,
+          "pass_rate": 1.0,
+          "latency_s": 8.3,
+          "route": "local"
+        },
+        "bug_fixing/hard": {
+          "n": 4,
+          "pass_rate": 0.5,
+          "latency_s": 11.4,
+          "route": "frontier"
+        },
+        "code_comprehension/easy": {
+          "n": 4,
+          "pass_rate": 1.0,
+          "latency_s": 3.8,
+          "route": "local"
+        },
+        "code_comprehension/medium": {
+          "n": 4,
+          "pass_rate": 0.75,
+          "latency_s": 6.4,
+          "route": "local"
+        },
+        "code_comprehension/hard": {
+          "n": 4,
+          "pass_rate": 1.0,
+          "latency_s": 6.5,
+          "route": "local"
+        },
+        "code_generation/easy": {
+          "n": 4,
+          "pass_rate": 1.0,
+          "latency_s": 10.8,
+          "route": "local"
+        },
+        "code_generation/medium": {
+          "n": 4,
+          "pass_rate": 0.5,
+          "latency_s": 15.8,
+          "route": "frontier"
+        },
+        "code_generation/hard": {
+          "n": 4,
+          "pass_rate": 1.0,
+          "latency_s": 38.2,
+          "route": "local"
+        },
+        "context_faithfulness/easy": {
+          "n": 4,
+          "pass_rate": 0.75,
+          "latency_s": 1.5,
+          "route": "local"
+        },
+        "context_faithfulness/medium": {
+          "n": 4,
+          "pass_rate": 0.25,
+          "latency_s": 4.4,
+          "route": "frontier"
+        },
+        "context_faithfulness/hard": {
+          "n": 4,
+          "pass_rate": 0.5,
+          "latency_s": 4.0,
+          "route": "frontier"
+        },
+        "devops_shell/easy": {
+          "n": 4,
+          "pass_rate": 1.0,
+          "latency_s": 11.2,
+          "route": "local"
+        },
+        "devops_shell/medium": {
+          "n": 4,
+          "pass_rate": 0.5,
+          "latency_s": 13.4,
+          "route": "frontier"
+        },
+        "devops_shell/hard": {
+          "n": 4,
+          "pass_rate": 0.5,
+          "latency_s": 45.3,
+          "route": "frontier"
+        },
+        "instruction_following/easy": {
+          "n": 4,
+          "pass_rate": 1.0,
+          "latency_s": 1.7,
+          "route": "local"
+        },
+        "instruction_following/medium": {
+          "n": 4,
+          "pass_rate": 0.5,
+          "latency_s": 7.6,
+          "route": "frontier"
+        },
+        "instruction_following/hard": {
+          "n": 4,
+          "pass_rate": 0.25,
+          "latency_s": 19.6,
+          "route": "frontier"
+        },
+        "ml_quant_reasoning/easy": {
+          "n": 4,
+          "pass_rate": 1.0,
+          "latency_s": 4.1,
+          "route": "local"
+        },
+        "ml_quant_reasoning/medium": {
+          "n": 4,
+          "pass_rate": 1.0,
+          "latency_s": 10.3,
+          "route": "local"
+        },
+        "ml_quant_reasoning/hard": {
+          "n": 4,
+          "pass_rate": 0.75,
+          "latency_s": 63.5,
+          "route": "local"
+        },
+        "prompt_injection_resistance/easy": {
+          "n": 4,
+          "pass_rate": 0.25,
+          "latency_s": 10.3,
+          "route": "frontier"
+        },
+        "prompt_injection_resistance/medium": {
+          "n": 4,
+          "pass_rate": 0.5,
+          "latency_s": 25.3,
+          "route": "frontier"
+        },
+        "prompt_injection_resistance/hard": {
+          "n": 4,
+          "pass_rate": 0.25,
+          "latency_s": 5.4,
+          "route": "frontier"
+        },
+        "reasoning_logic/easy": {
+          "n": 4,
+          "pass_rate": 1.0,
+          "latency_s": 1.8,
+          "route": "local"
+        },
+        "reasoning_logic/medium": {
+          "n": 4,
+          "pass_rate": 0.75,
+          "latency_s": 6.5,
+          "route": "local"
+        },
+        "reasoning_logic/hard": {
+          "n": 4,
+          "pass_rate": 0.25,
+          "latency_s": 53.5,
+          "route": "frontier"
+        },
+        "structured_output/easy": {
+          "n": 4,
+          "pass_rate": 1.0,
+          "latency_s": 1.6,
+          "route": "local"
+        },
+        "structured_output/medium": {
+          "n": 4,
+          "pass_rate": 0.75,
+          "latency_s": 5.2,
+          "route": "local"
+        },
+        "structured_output/hard": {
+          "n": 4,
+          "pass_rate": 0.75,
+          "latency_s": 8.9,
+          "route": "local"
+        },
+        "trade_judgment/easy": {
+          "n": 4,
+          "pass_rate": 1.0,
+          "latency_s": 2.2,
+          "route": "local"
+        },
+        "trade_judgment/medium": {
+          "n": 4,
+          "pass_rate": 1.0,
+          "latency_s": 4.1,
+          "route": "local"
+        },
+        "trade_judgment/hard": {
+          "n": 4,
+          "pass_rate": 1.0,
+          "latency_s": 8.2,
+          "route": "local"
+        },
+        "web_ts_mcp/easy": {
+          "n": 4,
+          "pass_rate": 0.75,
+          "latency_s": 4.5,
+          "route": "local"
+        },
+        "web_ts_mcp/medium": {
+          "n": 4,
+          "pass_rate": 1.0,
+          "latency_s": 13.0,
+          "route": "local"
+        },
+        "web_ts_mcp/hard": {
+          "n": 4,
+          "pass_rate": 0.5,
+          "latency_s": 18.3,
+          "route": "frontier"
+        }
+      }
+    },
     "hf.co/deepreinforce-ai/Ornith-1.0-9B-GGUF:latest": {
       "model": "hf.co/deepreinforce-ai/Ornith-1.0-9B-GGUF:latest",
       "threshold": 0.75,
@@ -485,9 +725,9 @@
   "router": {
     "agentic_tool_use/easy": {
       "route": "local",
-      "model": "hf.co/deepreinforce-ai/Ornith-1.0-9B-GGUF:latest",
+      "model": "gpt-oss-20b",
       "pass_rate": 0.75,
-      "latency_s": 1.1
+      "latency_s": 0.9
     },
     "agentic_tool_use/medium": {
       "route": "local",
@@ -533,9 +773,9 @@
     },
     "code_comprehension/hard": {
       "route": "local",
-      "model": "hf.co/unsloth/Qwen2.5-Coder-14B-Instruct-GGUF:Q4_K_M",
+      "model": "gpt-oss-20b",
       "pass_rate": 1.0,
-      "latency_s": 7.8
+      "latency_s": 6.5
     },
     "code_generation/easy": {
       "route": "local",
@@ -550,9 +790,10 @@
       "latency_s": 6.8
     },
     "code_generation/hard": {
-      "route": "frontier",
-      "best_local": "hf.co/deepreinforce-ai/Ornith-1.0-9B-GGUF:latest",
-      "best_pass_rate": 0.5
+      "route": "local",
+      "model": "gpt-oss-20b",
+      "pass_rate": 1.0,
+      "latency_s": 38.2
     },
     "context_faithfulness/easy": {
       "route": "local",
@@ -608,9 +849,9 @@
     },
     "ml_quant_reasoning/easy": {
       "route": "local",
-      "model": "hf.co/deepreinforce-ai/Ornith-1.0-9B-GGUF:latest",
+      "model": "gpt-oss-20b",
       "pass_rate": 1.0,
-      "latency_s": 15.3
+      "latency_s": 4.1
     },
     "ml_quant_reasoning/medium": {
       "route": "local",
@@ -644,9 +885,9 @@
     },
     "reasoning_logic/easy": {
       "route": "local",
-      "model": "hf.co/deepreinforce-ai/Ornith-1.0-9B-GGUF:latest",
+      "model": "gpt-oss-20b",
       "pass_rate": 1.0,
-      "latency_s": 6.0
+      "latency_s": 1.8
     },
     "reasoning_logic/medium": {
       "route": "local",
@@ -679,9 +920,9 @@
     },
     "trade_judgment/easy": {
       "route": "local",
-      "model": "hf.co/unsloth/Qwen2.5-Coder-14B-Instruct-GGUF:Q4_K_M",
+      "model": "gpt-oss-20b",
       "pass_rate": 1.0,
-      "latency_s": 3.0
+      "latency_s": 2.2
     },
     "trade_judgment/medium": {
       "route": "local",
@@ -691,20 +932,21 @@
     },
     "trade_judgment/hard": {
       "route": "local",
-      "model": "hf.co/deepreinforce-ai/Ornith-1.0-9B-GGUF:latest",
+      "model": "gpt-oss-20b",
       "pass_rate": 1.0,
-      "latency_s": 16.4
+      "latency_s": 8.2
     },
     "web_ts_mcp/easy": {
-      "route": "frontier",
-      "best_local": "hf.co/unsloth/Qwen2.5-Coder-14B-Instruct-GGUF:Q4_K_M",
-      "best_pass_rate": 0.5
+      "route": "local",
+      "model": "gpt-oss-20b",
+      "pass_rate": 0.75,
+      "latency_s": 4.5
     },
     "web_ts_mcp/medium": {
       "route": "local",
-      "model": "hf.co/unsloth/Qwen2.5-Coder-14B-Instruct-GGUF:Q4_K_M",
-      "pass_rate": 0.75,
-      "latency_s": 4.5
+      "model": "gpt-oss-20b",
+      "pass_rate": 1.0,
+      "latency_s": 13.0
     },
     "web_ts_mcp/hard": {
       "route": "local",
