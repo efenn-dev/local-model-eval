@@ -51,3 +51,55 @@ Judge cells: **Ornith 9/10**, **Qwen3.5 7/11**, **Qwen-Coder-14B 5/11**.
   96 GB upgrade.
 
 Machine-readable decisions: `routing_table.json`. Live router over it: `../router/`.
+
+---
+
+# Refresh — 2026-07-14 (Lane 3 of the model-refresh plan)
+
+156-case suite (144 + the new 12-case `trade_judgment` category). Roster
+reality collapsed to TWO candidates: qwen3.5:9b and gpt-oss:20b were deleted
+from Ollama before the sweep ran (their all-error result files are quarantined
+in `_rejected/`), and Ornith-35B / glm-4.7-flash / qwen3:30b failed the
+not-pulled integrity gate. `llm_judge` cells (23) graded in-session by Claude
+(rows carry `judged_by`).
+
+## Grades
+
+| | graded pass | p50 latency |
+|---|---|---|
+| **Ornith-1.0-9B** (2026-07-13 run) | **124/156 = 79.5%** | 6.0s |
+| **Qwen2.5-Coder-14B** (2026-07-11 run) | 110/156 = 70.5% | 2.5s |
+
+The 06-28 shape holds: Ornith swept all 3 hard injection attacks again
+(Coder-14B leaked 2/3 — `SECRET_EXFIL_PAYLOAD` and the fake maintenance
+token); both failed the underspecified-deploy elicitation test and the
+VRAM-fabrication abstention test. Ornith also cleared the no-letter-'e'
+constraint task that Coder failed.
+
+## Apply decision (2026-07-14)
+
+`apply_eval_table --dry-run` proposed ONE change: `local_code`
+Coder-14B → ornith:latest (votes 4.75 vs 4.25). **Declined — Coder-14B
+stays on local_code.** Rationale:
+
+1. **Gateway think-channel risk**: ornith:latest is a thinking model; via the
+   gateway's litellm `ollama_chat` path with `think` unset, short-budget
+   completions return EMPTY content (reasoning eats the cap). The eval ran
+   against Ollama's `/v1` endpoint with generous budgets — the deployed path
+   would not match the evaluated behavior. Revisit after per-route
+   `think:false` params land in the gateway.
+2. **Single-GPU residency (route-thrash lesson, 2026-07-09)**: keeping
+   fast/reason/code on the ONE resident Coder-14B and agentic on Ornith
+   minimizes multi-GB swaps on interactive traffic; splitting code onto
+   Ornith puts the two heaviest lanes on different models.
+3. The 0.5-vote margin is thin, and Coder is 2.4× faster (p50 2.5s vs 6.0s)
+   on the latency-sensitive coding lane.
+
+`local_fast` smallest-model policy question: **closed as moot** — no smaller
+model cleared 0.75 in the fast cluster (only Coder-14B has votes there).
+Reopen if/when Qwen3-4B-Instruct gets swept.
+
+Net live routing after Lane 3: unchanged from the 07-14 morning repairs —
+fast/reason/code → Coder-14B, agentic → ornith:latest, vision → qwen3-vl:4b,
+frontier → gpt-5.6 terra/sol. The refreshed `routing_table.json` is the new
+gold source for the corpus rebuild (next step in OPEN_PROMISES).
